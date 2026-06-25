@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+
+  --color-xcode-bg: #0d0d0f;
+  --color-xcode-bg-secondary: #141418;
+  --color-xcode-bg-tertiary: #1a1a1f;
+  --color-xcode-bg-elevated: #222228;
+  --color-xcode-border: #2a2a32;
+  --color-xcode-border-subtle: #1f1f26;
+  --color-xcode-text: #e4e4e7;
+  --color-xcode-text-secondary: #a1a1aa;
+  --color-xcode-text-muted: #71717a;
+  --color-xcode-accent: #6366f1;
+  --color-xcode-accent-hover: #818cf8;
+  --color-xcode-accent-subtle: rgba(99, 102, 241, 0.12);
+  --color-xcode-success: #22c55e;
+  --color-xcode-warning: #f59e0b;
+  --color-xcode-error: #ef4444;
+  --color-xcode-glass: rgba(20, 20, 24, 0.72);
+  --color-xcode-glass-border: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] {
+  --color-xcode-bg: #fafafa;
+  --color-xcode-bg-secondary: #ffffff;
+  --color-xcode-bg-tertiary: #f4f4f5;
+  --color-xcode-bg-elevated: #ffffff;
+  --color-xcode-border: #e4e4e7;
+  --color-xcode-border-subtle: #f0f0f2;
+  --color-xcode-text: #18181b;
+  --color-xcode-text-secondary: #52525b;
+  --color-xcode-text-muted: #a1a1aa;
+  --color-xcode-accent: #6366f1;
+  --color-xcode-accent-hover: #4f46e5;
+  --color-xcode-accent-subtle: rgba(99, 102, 241, 0.08);
+  --color-xcode-glass: rgba(255, 255, 255, 0.72);
+  --color-xcode-glass-border: rgba(0, 0, 0, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-xcode-bg);
+  color: var(--color-xcode-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-xcode-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-xcode-text-muted);
+}
+
+.glass-panel {
+  background: var(--color-xcode-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-xcode-glass-border);
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+  50% { box-shadow: 0 0 12px 2px rgba(99, 102, 241, 0.2); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.monaco-editor .margin {
+  background: transparent !important;
+}
+
+.xterm {
+  padding: 8px;
+}
+
+.xterm-viewport {
+  overflow-y: auto !important;
+}
